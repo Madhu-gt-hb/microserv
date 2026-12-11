@@ -202,12 +202,12 @@ spec:
         - name: server
           image: kanha05/frontend:latest
           ports:
-          - containerPort: 8080
+          - containerPort: 80
           readinessProbe:
             initialDelaySeconds: 10
             httpGet:
               path: "/_healthz"
-              port: 8080
+              port: 80
               httpHeaders:
               - name: "Cookie"
                 value: "shop_session-id=x-readiness-probe"
@@ -215,7 +215,7 @@ spec:
             initialDelaySeconds: 10
             httpGet:
               path: "/_healthz"
-              port: 8080
+              port: 80
               httpHeaders:
               - name: "Cookie"
                 value: "shop_session-id=x-liveness-probe"
